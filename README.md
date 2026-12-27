@@ -22,17 +22,33 @@ and states its own limits honestly.
 
 ## More samples
 
-4. **Cursor Pagination Without the Duplicates** — keyset pages stable under
-   concurrent inserts, timestamp-tie walk test, OFFSET negative control.
-   https://github.com/Sisca876/cursor-pagination-proof
-5. **Verifying Webhook Signatures with HMAC** — client-brief trial piece:
+4. **Verifying Webhook Signatures with HMAC** — client-brief trial piece:
    brief (keyword, meta, structure, 1,500–1,900 words) → 1,661-word article
    → editor-notes revision log → tested code (tamper, replay window, key
-   rotation, raw-body pitfall; 8/8 tests).
+   rotation, raw-body pitfall; 11/11 tests).
    https://github.com/Sisca876/webhook-hmac-brief-trial
+5. **Cursor Pagination Without the Duplicates** (~1,500 words) — keyset
+   pages stable under concurrent inserts and cursor-row deletion,
+   timestamp-tie walk, filter-scope-bound cursors, OFFSET and
+   direction-mismatch negative controls; 10/10 tests.
+   https://github.com/Sisca876/cursor-pagination-proof
 6. **Idempotency Keys: How to Make a POST Endpoint Safe to Retry** (~3,200
    words) — replay, 422 mismatch, 409 in-flight, expiry, lease fencing,
    crash-after-charge recovery. https://github.com/Sisca876/idempotency-keys-sample
 
-Samples run 1,500–3,200 words; I write to the brief's length. Availability:
-20 hours/month, remote. Contact: dukunndali@gmail.com
+## Reviewer index — what each sample proves, and what it does not
+
+| Sample | Proves | Does not prove |
+|---|---|---|
+| Double-submit | Lost response cannot double-charge; 409/422/400 contract | Production payment integration |
+| OpenTelemetry retries | Span/attribute/exception contract in tested worker | Live collector/dashboard behaviour |
+| SQL Server retry | Fix asserted on real SQL Server 2022, 10-way race = 1 order | Production load / all isolation levels |
+| Webhook HMAC brief trial | Brief→article→revision workflow; 11/11 signature tests | A real client's brief or editor |
+| Cursor pagination | Exact-once walk under ties/inserts/deletes; scope-bound cursors | Database latency (in-memory model) |
+| Idempotency keys | Full-length article, every claim tested incl. negative controls | Distributed/multi-process deployment |
+
+CI for every sample: append `/actions` to any repo link above — latest
+runs are green, with committed `TEST-OUTPUT.txt` in each repo.
+
+Article samples run ~1,500–3,200 words; I write to the brief's length.
+Availability: 20 hours/month, remote. Contact: dukunndali@gmail.com
